@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS sistema_personas;
 
 USE sistema_personas;
 
-CREATE TABLE `personas` (
+CREATE TABLE `Persona` (
   `id` int NOT NULL AUTO_INCREMENT,
   `cedula` varchar(10) NOT NULL,
   `nombre` varchar(50) NOT NULL,
