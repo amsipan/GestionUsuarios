@@ -10,7 +10,7 @@
 <body>
 	<h1>Gestión de Usuarios - Listar</h1>
 	
-	<a href=""> Nueva Persona </a>
+	<a href="CrearPersona"> Nueva Persona </a>
 
 	<table style="border: 1px solid black;">
 		<thead>
@@ -25,7 +25,7 @@
 		</thead>
 
 		<tbody>
-		<c:forEach items="${personas}" var="p">
+		<c:forEach items="${Persona}" var="p">
 			<tr>
 				<td> ${p.id} </td>
 				<td> ${p.cedula} </td>

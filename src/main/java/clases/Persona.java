@@ -135,9 +135,20 @@ public class Persona implements Serializable{
 //		}
 //	}
 //	
-//	public static void crear(Persona p) {
-//		
-//	}
+	public static void crear(Persona p) throws SQLException {
+
+		String query = "INSERT INTO Persona (cedula, nombre, apellido) VALUES (?, ?, ?)";
+
+		try (Connection con = Conexion.conectar();
+			PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setString(1, p.getCedula());
+			ps.setString(2, p.getNombre());
+			ps.setString(3, p.getApellido());
+
+			ps.executeUpdate();
+		}
+	}
 	
 	public static void eliminar(Integer id) throws SQLException {
 
