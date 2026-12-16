@@ -31,7 +31,7 @@
 				<td> ${p.cedula} </td>
 				<td> ${p.nombre} </td>
 				<td> ${p.apellido} </td>
-<%-- 				<td> <a href="ActualizarPersona?id=${p.id}"> Editar</a> | <a href="EliminarPersona?id=${p.id}"> Eliminar</a> </td> --%>
+				<td> <%-- <a href="ActualizarPersona?id=${p.id}"> Editar</a> | --%> <a href="EliminarPersona?id=${p.id}"> Eliminar</a> </td>
 			</tr>
 		</c:forEach>
 			
