@@ -126,15 +126,22 @@ public class Persona implements Serializable{
 		return null;
 	}
 	
-//	public static void update(Persona p) {
-//		for (int i=0; i<listar().size(); i++) {
-//			Persona actual = listar().get(i);
-//			if (actual.getId() == p.getId()) {
-//				listar().set(i, p);
-//			}
-//		}
-//	}
-//	
+	public static void update(Persona p) throws SQLException {
+				
+		String query = "UPDATE Persona set cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
+		
+		try (Connection con = Conexion.conectar();
+				PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setString(1, p.getCedula());
+			ps.setString(2, p.getNombre());
+			ps.setString(3, p.getApellido());
+			ps.setInt(4, p.getId());
+
+			ps.executeUpdate();
+		}
+	}
+
 	public static void crear(Persona p) throws SQLException {
 
 		String query = "INSERT INTO Persona (cedula, nombre, apellido) VALUES (?, ?, ?)";

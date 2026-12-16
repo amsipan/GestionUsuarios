@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# Java
+*.class
+
+# Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+
+# Tomcat
+Servers/
+*.log
+
+# Credenciales
+.env
+db.properties
