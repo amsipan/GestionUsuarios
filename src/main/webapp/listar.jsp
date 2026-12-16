@@ -25,7 +25,7 @@
 		</thead>
 
 		<tbody>
-		<c:forEach items="${Persona}" var="p">
+		<c:forEach items="${personas}" var="p">
 			<tr>
 				<td> ${p.id} </td>
 				<td> ${p.cedula} </td>
