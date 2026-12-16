@@ -98,15 +98,34 @@ public class Persona implements Serializable{
 		return personas;
 	}
 	
-//	public static Persona getById(Integer id) {
-//		for (Persona persona : listar()) {
-//			if (persona.getId() == id) {
-//				return persona;
-//			}
-//		}
-//		return null;
-//	}
-//	
+	public static Persona getById(Integer id) throws SQLException {
+
+		String query = "SELECT * FROM personas WHERE id = ?";
+
+		try (Connection con = Conexion.conectar();
+				PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setInt(1, id);
+
+			try (ResultSet rs = ps.executeQuery()) {
+
+				if (rs.next()) {
+
+					Persona persona = new Persona();
+
+					persona.setId(rs.getInt("id"));
+					persona.setCedula(rs.getString("cedula"));
+					persona.setApellido(rs.getString("apellido"));
+					persona.setNombre(rs.getString("nombre"));
+
+					return persona;
+				}
+			}
+		}
+
+		return null;
+	}
+	
 //	public static void update(Persona p) {
 //		for (int i=0; i<listar().size(); i++) {
 //			Persona actual = listar().get(i);
@@ -119,13 +138,16 @@ public class Persona implements Serializable{
 //	public static void crear(Persona p) {
 //		
 //	}
-//	
-//	public static void eliminar(Integer id) {
-//		for (Persona persona : listar()) {
-//			if (persona.getId() == id) {
-//				personas.remove(persona);
-//				break;
-//			}
-//		}
-//	}
+	
+	public static void eliminar(Integer id) throws SQLException {
+
+		String query = "DELETE FROM personas WHERE id = ?";
+
+		try (Connection con = Conexion.conectar();
+				PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setInt(1, id);
+			ps.executeUpdate();
+		}
+	}
 }
