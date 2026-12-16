@@ -76,7 +76,7 @@ public class Persona implements Serializable{
 
 		List<Persona> personas = new ArrayList<>();
 
-		String query = "SELECT * FROM personas";
+		String query = "SELECT * FROM Persona";
 
 		try (Connection con = Conexion.conectar();
 				PreparedStatement ps = con.prepareStatement(query);
@@ -100,7 +100,7 @@ public class Persona implements Serializable{
 	
 	public static Persona getById(Integer id) throws SQLException {
 
-		String query = "SELECT * FROM personas WHERE id = ?";
+		String query = "SELECT * FROM Persona WHERE id = ?";
 
 		try (Connection con = Conexion.conectar();
 				PreparedStatement ps = con.prepareStatement(query)) {
@@ -141,7 +141,7 @@ public class Persona implements Serializable{
 	
 	public static void eliminar(Integer id) throws SQLException {
 
-		String query = "DELETE FROM personas WHERE id = ?";
+		String query = "DELETE FROM Persona WHERE id = ?";
 
 		try (Connection con = Conexion.conectar();
 				PreparedStatement ps = con.prepareStatement(query)) {
