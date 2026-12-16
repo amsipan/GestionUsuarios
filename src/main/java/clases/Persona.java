@@ -1,0 +1,131 @@
+package clases;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import conexion.Conexion;
+
+public class Persona implements Serializable{
+
+	private static final long serialVersionUID = 1L;
+	private Integer id;
+	private String cedula;
+	private String apellido;
+	private String nombre;
+	
+//	private static List<Persona> personas = null;
+	
+	public Persona () {}
+
+	
+	public Persona(Integer id, String cedula, String apellido, String nombre) {
+		super();
+		this.id = id;
+		this.cedula = cedula;
+		this.apellido = apellido;
+		this.nombre = nombre;
+	}
+
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public String getCedula() {
+		return cedula;
+	}
+
+	public void setCedula(String cedula) {
+		this.cedula = cedula;
+	}
+
+	public String getApellido() {
+		return apellido;
+	}
+
+	public void setApellido(String apellido) {
+		this.apellido = apellido;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	@Override
+	public String toString() {
+		return "Persona [id=" + id + ", cedula=" + cedula + ", apellido=" + apellido + ", nombre=" + nombre + "]";
+	}
+	
+	
+	// Operaciones CRUD sobre Persona
+	
+	public static List<Persona> listar() throws SQLException {
+
+		List<Persona> personas = new ArrayList<>();
+
+		String query = "SELECT * FROM personas";
+
+		try (Connection con = Conexion.conectar();
+				PreparedStatement ps = con.prepareStatement(query);
+				ResultSet rs = ps.executeQuery()) {
+
+			while (rs.next()) {
+
+				Persona persona = new Persona();
+
+				persona.setId(rs.getInt("id"));
+				persona.setCedula(rs.getString("cedula"));
+				persona.setApellido(rs.getString("apellido"));
+				persona.setNombre(rs.getString("nombre"));
+
+				personas.add(persona);
+			}
+		}
+
+		return personas;
+	}
+	
+//	public static Persona getById(Integer id) {
+//		for (Persona persona : listar()) {
+//			if (persona.getId() == id) {
+//				return persona;
+//			}
+//		}
+//		return null;
+//	}
+//	
+//	public static void update(Persona p) {
+//		for (int i=0; i<listar().size(); i++) {
+//			Persona actual = listar().get(i);
+//			if (actual.getId() == p.getId()) {
+//				listar().set(i, p);
+//			}
+//		}
+//	}
+//	
+//	public static void crear(Persona p) {
+//		
+//	}
+//	
+//	public static void eliminar(Integer id) {
+//		for (Persona persona : listar()) {
+//			if (persona.getId() == id) {
+//				personas.remove(persona);
+//				break;
+//			}
+//		}
+//	}
+}
