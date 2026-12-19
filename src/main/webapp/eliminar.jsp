@@ -25,6 +25,8 @@
 	<input type="text" id="apellido" name="apellido" value="<c:out value='${persona.apellido}'/>" readonly> <br><br>
 	
 	<input type="submit" value="Eliminar">
+	
+	<a href="listar"> Cancelar </a>
 </form>
 </body>
 </html>

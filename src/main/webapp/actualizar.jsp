@@ -25,6 +25,7 @@
 	<input type="text" id="apellido" name="apellido" value="${persona.apellido}"> <br><br>
 	
 	<input type="submit" value="Guardar">
+	<a href="listar">Cancelar</a>
 </form>
 </body>
 </html>
